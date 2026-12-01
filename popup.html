@@ -1,80 +1,231 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width"> <!-- mobile-friendly -->
-<base target="_blank"> <!-- Open links in new tab by default -->
-</head>
-<style>
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Blocker</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
 
     :root {
-        --primary: #6b7eff;
-        --secondary: #d0d0d0;
-        --accent: #00d9ff;
-        --bg: #121212;
-        --text: #f5f5f5;
-        --border: #333333;
-        --card-bg: #1e1e1e;
+      --primary: #6b7eff;
+      --secondary: #d0d0d0;
+      --bg: #121212;
+      --text: #f5f5f5;
+      --muted: #a3a3a3;
+      --border: #333333;
+      --card-bg: #1e1e1e;
+      --warning-bg: #2a2112;
+      --warning-border: #8a621c;
+      --error-bg: #2d1619;
+      --error-border: #8f2d38;
     }
 
     body {
-        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        background: var(--bg);
-        color: var(--text);
-        line-height: 1.6;
-        padding: 20px;
-    }
-  
-    .checkbox {
-        background: var(--card-bg);
-        border: 2px solid var(--border);
-        border-radius: 8px;
-        padding: 25px;
-        margin-bottom: 20px;
-        transition: transform 0.3s, box-shadow 0.3s;
+      width: 340px;
+      max-width: 100%;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 14px;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 18px;
     }
 
-    .checkbox h3 {
-        font-size: 20px;
-        color: var(--secondary);
+    .header {
+      margin-bottom: 16px;
     }
 
-    .checkbox-header {
+    .header h1 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: var(--secondary);
+    }
+
+    .banner {
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 14px;
+      font-size: 13px;
+    }
+
+    .banner p {
+      margin-bottom: 10px;
+    }
+
+    .banner button {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .banner button:hover {
+      filter: brightness(1.08);
+    }
+
+    .banner button:focus-visible {
+      outline: 2px solid #ffffff;
+      outline-offset: 2px;
+    }
+
+    .settings-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .settings-title {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--secondary);
+      margin-bottom: 12px;
+    }
+
+    .settings-list {
       display: flex;
-      justify-content: space-between;
-      align-items: start;
-      margin-bottom: 15px;
+      flex-direction: column;
+      gap: 14px;
     }
 
+    .setting-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+    }
 
-</style>
+    .setting-row.is-disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .setting-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      margin-top: 3px;
+      flex-shrink: 0;
+      accent-color: var(--primary);
+      cursor: inherit;
+    }
+
+    .setting-row input[type="checkbox"]:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .setting-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .setting-title {
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .setting-desc {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .status-message {
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--secondary);
+    }
+
+    .status-message.is-error {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--text);
+    }
+
+    .footer {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .footer a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    .footer a:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+  </style>
+</head>
 <body>
-  <h2>AI Blocker</h2>
-  This extension blocks AI Websites.
-  <p>
+  <header class="header">
+    <h1>AI Blocker</h1>
+    <p class="subtitle">Blocks known AI websites.</p>
+  </header>
 
-
-  <div class="checkbox">
-        <div class="checkbox-header">
-            <label>
-            <p><strong>Settings</strong></p>
-              <input type="checkbox" id="checkbox_host_permission">
-              Block access to AI
-            </label>
-            <label>
-              <input type="checkbox" id="checkbox_wildcard_ai">
-              Block every .ai website
-            </label>
-        </div>
+  <div id="permission_banner" class="banner" hidden>
+    <p>Site access permission is required before AI websites can be blocked.</p>
+    <button type="button" id="grant_permission_btn">Grant site access</button>
   </div>
 
+  <section class="settings-card" aria-labelledby="settings-heading">
+    <h2 id="settings-heading" class="settings-title">Settings</h2>
+    <div class="settings-list">
+      <label class="setting-row" for="checkbox_block_ai">
+        <input type="checkbox" id="checkbox_block_ai" disabled>
+        <span class="setting-text">
+          <span class="setting-title">Block access to AI</span>
+          <span class="setting-desc">Redirects known AI websites to the blocked page.</span>
+        </span>
+      </label>
 
-  <p>If you have any questions contact me on my <a href="mailto:aramcz@protonmail.com">Email</a> or <a href="https://discord.gg/x8m4NjEaSs">Discord</a></p>
+      <label class="setting-row" for="checkbox_wildcard_ai">
+        <input type="checkbox" id="checkbox_wildcard_ai" disabled>
+        <span class="setting-text">
+          <span class="setting-title">Block every .ai website</span>
+          <span class="setting-desc">Blocks all .ai domains, including non-AI sites.</span>
+        </span>
+      </label>
+    </div>
+  </section>
+
+  <p id="status_message" class="status-message" role="status" aria-live="polite" hidden></p>
+
+  <p class="footer">
+    If you have any questions contact me on my
+    <a href="mailto:aramcz@protonmail.com">Email</a> or
+    <a href="https://discord.gg/x8m4NjEaSs" target="_blank" rel="noopener noreferrer">Discord</a>.
+  </p>
+
   <script src="popup.js"></script>
 </body>
 </html>
