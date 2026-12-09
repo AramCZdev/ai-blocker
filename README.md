@@ -8,8 +8,6 @@ Credit to [Webextensions Example](https://github.com/mdn/webextensions-examples/
 # TODO List
 - [X] Block AI Websites
 - [ ] Block AI in search
-- [ ] Block more AI Websites
-- [ ] Put on Chrome Web Store
 - [X] Put on Firefox Addon Store
 
 ## Browser tests
